@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>English Academy B1 → B2 → C1</title>
+<meta name="claude:search" content="Academia de inglés para preparar los títulos B1, B2 y C1 con ejercicios tipo examen: grammar, vocabulary, use of English, reading, listening con voz y writing con lista de comprobación. Guarda el progreso en el navegador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f5ef;--cd:#fff;--tx:#1d2433;--mu:#5f6b7a;--ac:#2f5bea;--ok:#1f9254;--bad:#c93a3a;--bd:#e3dfd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--cd:#1e2330;--tx:#eef0f5;--mu:#9aa5b5;--ac:#7c9bff;--ok:#4cc38a;--bad:#ff7b7b;--bd:#2d3444}}
+:root[data-theme="dark"]{--bg:#14171f;--cd:#1e2330;--tx:#eef0f5;--mu:#9aa5b5;--ac:#7c9bff;--ok:#4cc38a;--bad:#ff7b7b;--bd:#2d3444}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 2px}h2{margin:14px 0 4px}h3{margin:0 0 8px}
+.mu{color:var(--mu);font-size:14px;margin:0 0 8px}
+#tabs{display:flex;gap:8px;margin:12px 0}
+.tab{flex:1;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:12px;padding:8px 4px;font-weight:700;font-size:16px}
+.tab small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}.tab.on small{color:#fff}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.txt{background:var(--bg);border-radius:10px;padding:10px;margin:0 0 10px}
+.q{margin:12px 0}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:15px}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--cd))}
+.o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--cd))}
+.btn{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:9px 14px;font-size:15px;margin:0 6px 6px 0}
+.btn.g{background:var(--bd);color:var(--tx)}
+textarea,input[type=text]{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:10px;font:inherit;margin:6px 0}
+textarea{min-height:140px}
+.ck{display:block;margin:6px 0;font-size:15px}.sc{font-weight:700;color:var(--ok);margin:6px 0 0}.er{font-weight:700;color:var(--bad);margin:6px 0 0}
+summary{color:var(--ac);cursor:pointer;margin:6px 0}
+</style></head><body><div class="w">
+<h1>🎓 English Academy</h1>
+<p class="mu">Tu ruta: B1 → B2 → C1. Ejercicios tipo examen. El progreso se guarda en este navegador.</p>
+<div id="tabs"></div><div id="main"></div>
+<p class="mu">Los exámenes oficiales también evalúan speaking: practícalo con una persona o en un intercambio de idiomas.</p>
+<button class="btn g" onclick="if(this.dataset.s){S={};save();render()}else{this.dataset.s=1;this.textContent='Pulsa otra vez para borrar el progreso'}">Reiniciar progreso</button>
+</div>
+<script>
+const D={
+B1:{n:"B1 · Preliminary (PET)",g:"Opiniones, planes, emails y textos informativos.",s:[
+{k:"g",t:"📝 Grammar",ty:"mc",q:[["If it ___ tomorrow, we will stay at home.",["rains","will rain","rained"],0],["She has lived here ___ 2019.",["for","since","from"],1],["I’m not used to ___ so early.",["get up","getting up","got up"],1],["The film was ___ than I expected.",["more good","better","best"],1]]},
+{k:"v",t:"🔤 Vocabulary",ty:"mc",q:[["I need to ___ a decision before Friday.",["do","make","have"],1],["Can you ___ me a favour?",["make","do","take"],1],["He’s very ___: he never arrives late.",["punctual","lazy","rude"],0]]},
+{k:"u",t:"🔁 Use of English: completa la frase",ty:"tx",q:[["She started working here in 2021. → She has ____ here since 2021. (WORK)","been working|worked"],["“Where do you live?” she asked me. → She asked me where I ____.","lived"]]},
+{k:"r",t:"📖 Reading",ty:"mc",x:"More people now work from home than ten years ago. Many say they save time and money because they do not commute. However, some workers feel lonely and find it difficult to separate work from free time. Companies are therefore trying hybrid models, where employees spend two or three days in the office.",q:[["What advantage is mentioned?",["Higher salaries","Saving time and money","More holidays"],1],["What problem do some workers have?",["Loneliness","Noisy offices","Long commutes"],0],["What is a hybrid model?",["Only working at home","Only working in the office","A mix of home and office"],2]]},
+{k:"l",t:"🎧 Listening",ty:"mc",au:1,x:"Welcome to the city museum. The guided tour starts at half past ten and lasts about an hour. Please do not take photos inside the main hall. If you would like a coffee, the café is on the second floor, and it closes at five.",q:[["How long is the tour?",["About an hour","Ten minutes","Two hours"],0],["What is not allowed?",["Eating","Taking photos","Talking"],1],["When does the café close?",["At ten","At half past ten","At five"],2]]},
+{k:"w",t:"✍️ Writing",ty:"wr",p:"Escribe un email a un amigo invitándole a visitar tu ciudad: cuándo, qué hacer y dónde alojarse (mínimo 80 palabras).",m:80,c:["Saludo y despedida correctos (Dear/Hi..., Best wishes)","Usé futuro o planes (will, going to)","Incluí al menos 2 sugerencias (we could..., why don’t we...)"]}]},
+B2:{n:"B2 · First (FCE)",g:"Argumentar, condicionales complejos y textos de opinión.",s:[
+{k:"g",t:"📝 Grammar",ty:"mc",q:[["If I ___ you, I would apologise.",["were","am","had been"],0],["By next year, she ___ her degree.",["will finish","will have finished","finishes"],1],["I wish I ___ more time yesterday.",["have had","had had","would have"],1],["He denied ___ the window.",["to break","breaking","break"],1]]},
+{k:"v",t:"🔤 Vocabulary",ty:"mc",q:[["The company decided to ___ the launch until spring.",["put off","put up","put out"],0],["She’s very ___ about the new project; she can’t stop talking about it.",["enthusiastic","reluctant","indifferent"],0],["The results were ___ with our expectations.",["in line","on line","at line"],0]]},
+{k:"u",t:"🔁 Use of English: completa la frase",ty:"tx",q:[["“I didn’t take your keys,” he said. → He denied ____ my keys. (TAKE)","taking"],["People say that he is a genius. → He ____ a genius. (SAY)","is said to be"]]},
+{k:"r",t:"📖 Reading",ty:"mc",x:"Although electric cars are often described as environmentally friendly, their real impact depends on how the electricity is produced. In countries that rely heavily on coal, the overall emissions may fall only slightly. Experts therefore argue that investing in renewable energy is as important as encouraging people to buy electric vehicles.",q:[["The real impact of electric cars depends on…",["Their price","How electricity is generated","Their size"],1],["What do experts argue?",["Coal is cheaper","Cars should be banned","Renewables matter as much as buying EVs"],2],["The word “therefore” introduces…",["A contrast","A consequence","An example"],1]]},
+{k:"l",t:"🎧 Listening",ty:"mc",au:1,x:"I would have accepted the job if the salary had been higher, but the commute would have taken two hours every day. In the end, I decided that spending more time with my family mattered more than a prestigious title.",q:[["Why did the speaker refuse the job?",["Long commute and modest pay","Bad boss","Moving abroad"],0],["What mattered more to the speaker?",["A title","Money","Family time"],2],["The speaker’s tone is…",["Angry","Reflective","Amused"],1]]},
+{k:"w",t:"✍️ Writing",ty:"wr",p:"Ensayo de opinión: “Should cities ban cars from the centre?” (mínimo 150 palabras).",m:150,c:["Introducción con tu opinión clara","Dos argumentos con ejemplos","Un contraargumento y su respuesta","Usé conectores (however, moreover, as a result)","Conclusión final"]}]},
+C1:{n:"C1 · Advanced (CAE)",g:"Matices, registro formal, inferencia y estructura precisa.",s:[
+{k:"g",t:"📝 Grammar",ty:"mc",q:[["Not only ___ late, but he also forgot the documents.",["he arrived","did he arrive","arrived he"],1],["Had I known, I ___ differently.",["would act","would have acted","will act"],1],["It’s high time we ___ action.",["take","took","will take"],1],["The report, ___ findings were controversial, was withdrawn.",["whose","which","that"],0]]},
+{k:"v",t:"🔤 Vocabulary",ty:"mc",q:[["His speech was full of ___ remarks that offended everyone.",["tactful","disparaging","ambiguous"],1],["She managed to ___ the problem before it escalated.",["nip it in the bud","bite the bullet","call it a day"],0],["It is widely ___ that sleep improves memory.",["acknowledged","acknowledging","acknowledge"],0]]},
+{k:"u",t:"🔁 Use of English: completa la frase",ty:"tx",q:[["She only realised her mistake after the meeting. → Not until the meeting ____ her mistake. (REALISE)","did she realise|did she realize"],["I regret not applying for the job. → I wish I ____ for the job. (APPLY)","had applied"]]},
+{k:"r",t:"📖 Reading",ty:"mc",x:"The proliferation of misinformation online has prompted governments to consider regulation, yet critics warn that overly broad legislation could stifle legitimate debate. The challenge lies in distinguishing deliberate deception from honest error, a distinction that algorithms struggle to make and that even human moderators frequently dispute.",q:[["What do critics fear?",["Too little regulation","That debate may be suppressed","That algorithms will improve"],1],["What is described as the main challenge?",["Funding moderators","Telling deception from honest mistakes","Writing legislation quickly"],1],["The author’s stance is best described as…",["Cautious and balanced","Strongly in favour","Dismissive"],0]]},
+{k:"l",t:"🎧 Listening",ty:"mc",au:1,x:"Far from being a luxury, sleep is arguably the foundation of cognitive performance. Studies suggest that even a modest deficit impairs judgement to a degree comparable with mild intoxication, which is why many researchers urge employers to reconsider the culture of long hours.",q:[["What is claimed about sleep?",["It is a luxury","It underpins cognitive performance","It matters only for athletes"],1],["Sleep deficit is compared to…",["Mild intoxication","Heavy exercise","Stress"],0],["What do researchers urge employers to do?",["Pay more","Offer naps","Rethink long-hours culture"],2]]},
+{k:"w",t:"✍️ Writing",ty:"wr",p:"Ensayo formal: “To what extent should governments regulate social media?” (mínimo 220 palabras).",m:220,c:["Tesis matizada (no solo a favor o en contra)","Lenguaje cauteloso (arguably, tend to, it could be argued)","Estructuras avanzadas (inversión, pasiva, cleft sentences)","Cohesión: párrafos claros y conectores variados","Registro formal, sin contracciones","Conclusión que sintetiza, no repite"]}]}};
+let S={};try{S=JSON.parse(localStorage.getItem("ea")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("ea",JSON.stringify(S))}catch(e){}};
+let lv="B1";const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const nz=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+const cnt=a=>a?a.filter(x=>x!=null).length:0;
+const ok=(x,i,a)=>x.ty=="tx"?x.q[i][1].split("|").some(v=>nz(v)==nz(a||"")):a===x.q[i][2];
+const dn=(L,x)=>x.ty=="wr"?!!(S[L]||{}).w:cnt((S[L]||{})[x.k])===x.q.length;
+const P=L=>Math.round(D[L].s.filter(x=>dn(L,x)).length/D[L].s.length*100);
+function T(){$("#tabs").innerHTML=Object.keys(D).map(k=>`<button class="tab${k==lv?" on":""}" onclick="lv='${k}';render()">${k}<small>${P(k)}%</small></button>`).join("")}
+function qz(x){const a=S[lv][x.k]||[];const sc=a.filter((v,i)=>ok(x,i,v)).length;
+return x.q.map((q,i)=>{const d=a[i]!=null;
+if(x.ty=="tx")return `<div class="q"><b>${i+1}. ${q[0]}</b>`+(d?(ok(x,i,a[i])?`<p class="sc">✓ ${esc(a[i])}</p>`:`<p class="er">✗ ${esc(a[i])} → ${q[1].split("|")[0]}</p>`):`<input type="text" id="i${i}" autocomplete="off" autocapitalize="off" placeholder="Tu respuesta"><button class="btn" onclick="chk('${x.k}',${i})">Comprobar</button>`)+`</div>`;
+return `<div class="q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>{let c="";if(d){if(j==q[2])c="ok";else if(j==a[i])c="bad"}return `<button class="o ${c}" ${d?"disabled":""} onclick="pick('${x.k}',${i},${j})">${o}</button>`}).join("")}</div>`}).join("")+(dn(lv,x)?`<p class="sc">✓ Resultado: ${sc}/${x.q.length}</p>`:"")}
+function pick(k,i,j){(S[lv][k]=S[lv][k]||[])[i]=j;save();render()}
+function chk(k,i){const v=$("#i"+i).value.trim();if(!v)return;(S[lv][k]=S[lv][k]||[])[i]=v;save();render()}
+function say(sl){const m=$("#vm");if(!window.speechSynthesis){m.textContent="Tu navegador no admite voz: lee la transcripción.";return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(D[lv].s.find(x=>x.au).x);u.lang="en-GB";u.rate=sl?.7:.95;speechSynthesis.speak(u)}
+function wc(){const d=D[lv].s.find(x=>x.ty=="wr"),s=S[lv],ta=$("#ta");s.d=ta.value;const n=(ta.value.trim().match(/\S+/g)||[]).length;
+const f=n>=d.m&&d.c.every((x,i)=>(s.c||[])[i]);s.w=f?1:0;save();
+$("#wn").textContent=n+" / "+d.m+" palabras";$("#wd").textContent=f?"✓ Writing completado":"";T()}
+function tk(i,v){(S[lv].c=S[lv].c||[])[i]=v;wc()}
+function sec(x){const s=S[lv];let h=`<section class="card"><h3>${x.t}</h3>`;
+if(x.ty=="wr")return h+`<p>${x.p}</p><textarea id="ta" oninput="wc()" placeholder="Write here...">${esc(s.d||"")}</textarea><p class="mu" id="wn"></p>${x.c.map((c,i)=>`<label class="ck"><input type="checkbox" ${(s.c||[])[i]?"checked":""} onchange="tk(${i},this.checked)"> ${c}</label>`).join("")}<p id="wd" class="sc"></p></section>`;
+if(x.au)h+=`<p class="mu">Escucha el audio (puedes repetirlo) y responde sin mirar la transcripción.</p><button class="btn" onclick="say(0)">▶ Escuchar</button><button class="btn g" onclick="say(1)">🐢 Más lento</button><span id="vm" class="mu"></span>`;
+else if(x.x)h+=`<p class="txt">${x.x}</p>`;
+h+=qz(x);if(x.au)h+=`<details><summary>Ver transcripción</summary><p class="txt">${x.x}</p></details>`;return h+`</section>`}
+function render(){window.speechSynthesis&&speechSynthesis.cancel();const d=D[lv];S[lv]=S[lv]||{};T();
+$("#main").innerHTML=`<h2>${d.n}</h2><p class="mu">${d.g}</p>`+d.s.map(sec).join("");wc()}
+render();
+</script></body></html>
